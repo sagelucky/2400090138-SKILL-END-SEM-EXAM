@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Paginate Student Records</title>
+</head>
+<body>
+
+<h2>Student Records Pagination</h2>
+
+<ul id="studentList"></ul>
+
+<button onclick="prevPage()">Previous</button>
+<button onclick="nextPage()">Next</button>
+
+<p>Current Page: <span id="pageNumber"></span></p>
+
+<script>
+// Sample student list
+let students = [];
+for (let i = 1; i <= 55; i++) {
+    students.push("Student " + i);
+}
+
+let currentPage = 1;
+let itemsPerPage = 10;
+
+// Function to display students for current page
+function displayStudents() {
+    let list = document.getElementById("studentList");
+    list.innerHTML = "";
+
+    let start = (currentPage - 1) * itemsPerPage;
+    let end = start + itemsPerPage;
+
+    let pageStudents = students.slice(start, end);
+
+    pageStudents.forEach(student => {
+        let li = document.createElement("li");
+        li.textContent = student;
+        list.appendChild(li);
+    });
+
+    document.getElementById("pageNumber").textContent = currentPage;
+}
+
+// Next page
+function nextPage() {
+    if (currentPage * itemsPerPage < students.length) {
+        currentPage++;
+        displayStudents();
+    }
+}
+
+// Previous page
+function prevPage() {
+    if (currentPage > 1) {
+        currentPage--;
+        displayStudents();
+    }
+}
+
+// Initial call
+displayStudents();
+</script>
+
+</body>
+</html>
